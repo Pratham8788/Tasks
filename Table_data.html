@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Employee Management System</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: #efefef;
+      color: #1f2933;
+    }
+
+    /* Top Header */
+    .top-header {
+      background-color: #3f51b5;
+      color: #ffffff;
+      text-align: center;
+      padding: 22px 16px;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    /* Main Content */
+    .container {
+      flex: 1;
+      width: 100%;
+      padding: 24px 20px 40px;
+    }
+
+    .page-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #262626;
+      margin-bottom: 14px;
+    }
+
+    .btn-add {
+      background-color: #4caf50;
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      padding: 8px 13px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      margin-bottom: 18px;
+    }
+
+    .btn-add:hover {
+      background-color: #43a047;
+    }
+
+    /* Table Wrapper */
+    .table-wrapper {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: transparent;
+      font-size: 0.88rem;
+    }
+
+    thead th {
+      text-align: left;
+      font-weight: 700;
+      color: #1f1f1f;
+      padding: 12px 14px;
+      border-top: 1px solid #dddddd;
+      border-bottom: 1px solid #dddddd;
+    }
+
+    tbody td {
+      padding: 13px 14px;
+      color: #222222;
+      border-bottom: 1px solid #e0e0e0;
+      vertical-align: middle;
+    }
+
+    tbody tr:hover {
+      background-color: rgba(0, 0, 0, 0.02);
+    }
+
+    /* Action Buttons */
+    .actions-cell {
+      white-space: nowrap;
+    }
+
+    .btn-action {
+      border: none;
+      border-radius: 4px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: #ffffff;
+      cursor: pointer;
+      margin-right: 4px;
+    }
+
+    .btn-action:last-child {
+      margin-right: 0;
+    }
+
+    .btn-view {
+      background-color: #2196f3;
+    }
+
+    .btn-view:hover {
+      background-color: #1e88e5;
+    }
+
+    .btn-edit {
+      background-color: #ffc107;
+      color: #ffffff;
+    }
+
+    .btn-edit:hover {
+      background-color: #ffb300;
+    }
+
+    .btn-delete {
+      background-color: #f44336;
+    }
+
+    .btn-delete:hover {
+      background-color: #e53935;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #f4f4f4;
+      color: #222222;
+      text-align: center;
+      padding: 16px;
+      font-size: 0.82rem;
+      border-top: 1px solid #e6e6e6;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top-header">
+    Employee Management System
+  </header>
+
+  <main class="container">
+    <h2 class="page-title">Employee List</h2>
+    <button type="button" class="btn-add" id="addEmployeeBtn">Add New Employee</button>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Position</th>
+            <th>Address</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="employeeTableBody"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer>
+    © 2024 Employee Management System
+  </footer>
+
+  <script>
+    const employees = [
+      { id: 1, name: "Robin Mumford", email: "rmumford0@woothemes.com", gender: "Male", address: "Apt 589", position: "Account Executive" },
+      { id: 2, name: "Margot Tyrer", email: "mtyrer1@umn.edu", gender: "Female", address: "Room 672", position: "Occupational Therapist" },
+      { id: 3, name: "Edwina Bellany", email: "ebellany2@surveymonkey.com", gender: "Female", address: "Room 1892", position: "Business Systems Development Analyst" },
+      { id: 4, name: "Inigo Shyres", email: "ishyres3@purevolume.com", gender: "Male", address: "Suite 9", position: "Senior Quality Engineer" },
+      { id: 5, name: "Boothe Alvin", email: "balvin4@digg.com", gender: "Male", address: "Apt 1722", position: "Programmer II" },
+      { id: 6, name: "Alwyn Bussen", email: "abussen5@chronoengine.com", gender: "Male", address: "Suite 95", position: "Senior Editor" },
+      { id: 7, name: "Tiebold Pendlington", email: "tpendlington6@eepurl.com", gender: "Male", address: "Room 381", position: "Geological Engineer" },
+      { id: 8, name: "Delmor Ropartz", email: "dropartz7@zdnet.com", gender: "Male", address: "Suite 6", position: "VP Product Management" },
+      { id: 9, name: "Carlyle Mantione", email: "cmantione8@gravatar.com", gender: "Male", address: "Room 1786", position: "Community Outreach Specialist" },
+      { id: 10, name: "Mattias Quincey", email: "mquincey9@buzzfeed.com", gender: "Male", address: "Room 757", position: "Internal Auditor" },
+      { id: 11, name: "Cobb Swainger", email: "cswaingera@yale.edu", gender: "Male", address: "Apt 1300", position: "Help Desk Technician" },
+      { id: 12, name: "Reinaldo Eaglen", email: "reaglenb@google.com", gender: "Male", address: "PO Box 83392", position: "VP Sales" },
+      { id: 13, name: "Alonzo MacPeake", email: "amacpeakec@google.com.br", gender: "Male", address: "Suite 21", position: "Human Resources Assistant III" },
+      { id: 14, name: "Nancey Nuccii", email: "nnucciid@mapquest.com", gender: "Female", address: "Suite 74", position: "Graphic Designer" },
+      { id: 15, name: "Alanna Krolman", email: "akrolmane@hibu.com", gender: "Female", address: "Room 1534", position: "Desktop Support Technician" },
+      { id: 16, name: "Husein Giffkins", email: "hgiffkinsf@vinaora.com", gender: "Male", address: "Room 84", position: "Research Assistant III" },
+      { id: 17, name: "Aleen Blenkiron", email: "ablenkirong@home.pl", gender: "Female", address: "PO Box 49134", position: "Software Consultant" },
+      { id: 18, name: "Ronica McPhail", email: "rmcphailh@google.com.au", gender: "Female", address: "PO Box 98899", position: "Accountant I" },
+      { id: 19, name: "Meryl Lulham", email: "mlulhami@nymag.com", gender: "Female", address: "Apt 1647", position: "Account Representative III" },
+      { id: 20, name: "Poul McGeaney", email: "pmcgeaneyj@bandcamp.com", gender: "Male", address: "PO Box 34886", position: "VP Quality Control" },
+      { id: 21, name: "Doralynne Pye", email: "dpyek@google.com.hk", gender: "Female", address: "Suite 1", position: "Research Nurse" },
+      { id: 22, name: "Annetta Beattie", email: "abeattiel@domainmarket.com", gender: "Female", address: "Suite 15", position: "Accountant I" },
+      { id: 23, name: "Leola De La Haye", email: "ldelahayem@mozilla.com", gender: "Female", address: "PO Box 3711", position: "VP Marketing" },
+      { id: 24, name: "Violetta McElrea", email: "vmcelrean@huffingtonpost.com", gender: "Female", address: "PO Box 91573", position: "Marketing Assistant" },
+      { id: 25, name: "Jasen Cummine", email: "jcummineo@yolasite.com", gender: "Male", address: "Room 1938", position: "Safety Technician IV" },
+      { id: 26, name: "Tiphani Begg", email: "tbeggp@weebly.com", gender: "Female", address: "Room 263", position: "Senior Developer" },
+      { id: 27, name: "Tessi Pavey", email: "tpaveyq@usnews.com", gender: "Female", address: "Suite 22", position: "Social Worker" },
+      { id: 28, name: "Merwyn Klagge", email: "mklagger@sciencedaily.com", gender: "Male", address: "Apt 1030", position: "Recruiting Manager" },
+      { id: 29, name: "Tait Ghelardi", email: "tghelardis@google.com.br", gender: "Male", address: "PO Box 68978", position: "Administrative Officer" },
+      { id: 30, name: "Jillian McKibbin", email: "jmckibbint@slate.com", gender: "Female", address: "Apt 1372", position: "Structural Analysis Engineer" },
+      { id: 31, name: "Nefen Burkill", email: "nburkillu@nymag.com", gender: "Male", address: "Room 1940", position: "Software Consultant" },
+      { id: 32, name: "Rosmunda Fodden", email: "rfoddenv@google.cn", gender: "Female", address: "PO Box 69984", position: "Technical Writer" },
+      { id: 33, name: "Morgen O'Driscoll", email: "modriscollw@ebay.com", gender: "Female", address: "Apt 1630", position: "Physical Therapy Assistant" },
+      { id: 34, name: "Doralin Phippen", email: "dphippenx@ucoz.ru", gender: "Female", address: "Suite 3", position: "Sales Associate" },
+      { id: 35, name: "Arleen Ghelarducci", email: "aghelarducciy@deliciousdays.com", gender: "Female", address: "Suite 43", position: "Pharmacist" },
+      { id: 36, name: "Laurena Brunt", email: "lbruntz@163.com", gender: "Female", address: "PO Box 47177", position: "VP Accounting" },
+      { id: 37, name: "Alvis Renshall", email: "arenshall10@livejournal.com", gender: "Male", address: "PO Box 75234", position: "VP Quality Control" },
+      { id: 38, name: "Lacy McDougal", email: "lmcdougal11@webeden.co.uk", gender: "Female", address: "Suite 76", position: "Help Desk Operator" },
+      { id: 39, name: "Katuscha Gonsalvez", email: "kgonsalvez12@weebly.com", gender: "Female", address: "Suite 83", position: "Food Chemist" },
+      { id: 40, name: "Marlo Paskins", email: "mpaskins13@google.it", gender: "Male", address: "Suite 1", position: "Assistant Media Planner" },
+      { id: 41, name: "Oran Gledhill", email: "ogledhill14@washingtonpost.com", gender: "Male", address: "Apt 440", position: "Senior Cost Accountant" },
+      { id: 42, name: "Dorthy Dingle", email: "ddingle15@harvard.edu", gender: "Female", address: "PO Box 34633", position: "Research Assistant III" },
+      { id: 43, name: "Gretna Gransden", email: "ggransden16@bloglovin.com", gender: "Female", address: "Apt 1986", position: "Senior Editor" },
+      { id: 44, name: "Nadine Yitzovitz", email: "nyitzovitz17@harvard.edu", gender: "Female", address: "Suite 1", position: "Sales Representative" },
+      { id: 45, name: "Anastassia Bickerdicke", email: "abickerdicke18@ucoz.com", gender: "Female", address: "PO Box 15729", position: "Technical Writer" },
+      { id: 46, name: "Garvey Fancett", email: "gfancett19@nsw.gov.au", gender: "Male", address: "Room 796", position: "VP Product Management" },
+      { id: 47, name: "Aarika Streatley", email: "astreatley1a@multiply.com", gender: "Female", address: "Apt 1859", position: "Chemical Engineer" },
+      { id: 48, name: "Aggi McQuaker", email: "amcquaker1b@miitbeian.gov.cn", gender: "Female", address: "Room 1018", position: "Health Coach II" },
+      { id: 49, name: "Nonna Eade", email: "neade1c@google.ru", gender: "Female", address: "Room 1344", position: "Senior Cost Accountant" },
+      { id: 50, name: "Delinda Skirven", email: "dskirven1d@google.cn", gender: "Female", address: "Suite 23", position: "Chief Design Engineer" },
+    ];
+
+    const tableBody = document.getElementById("employeeTableBody");
+
+    function escapeHTML(str = "") {
+      return String(str)
+        .replace(/&/g, "&")
+        .replace(/</g, "<")
+        .replace(/>/g, ">")
+        .replace(/"/g, ",")
+    }
+
+    function renderTable(rows) {
+      tableBody.innerHTML = "";
+
+      rows.forEach((emp) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${escapeHTML(emp.name)}</td>
+          <td>${escapeHTML(emp.email)}</td>
+          <td>${escapeHTML(emp.position)}</td>
+          <td>${escapeHTML(emp.address)}</td>
+          <td class="actions-cell">
+            <button type="button" class="btn-action btn-view" onclick="handleView(${emp.id})">View</button>
+            <button type="button" class="btn-action btn-edit" onclick="handleEdit(${emp.id})">Edit</button>
+            <button type="button" class="btn-action btn-delete" onclick="handleDelete(${emp.id}, this)">Delete</button>
+          </td>
+        `;
+        tableBody.appendChild(tr);
+      });
+    }
+
+    function handleView(id) {
+      const emp = employees.find((item) => item.id === id);
+      if (!emp) return;
+      alert(
+        `ID: ${emp.id}\nName: ${emp.name}\nEmail: ${emp.email}\nGender: ${emp.gender}\nPosition: ${emp.position}\nAddress: ${emp.address}`
+      );
+    }
+
+    function handleEdit(id) {
+      const emp = employees.find((item) => item.id === id);
+      if (!emp) return;
+      const newPosition = prompt(`Update position for ${emp.name}:`, emp.position);
+      if (newPosition !== null && newPosition.trim() !== "") {
+        emp.position = newPosition.trim();
+        renderTable(employees);
+      }
+    }
+
+    function handleDelete(id, buttonEl) {
+      const index = employees.findIndex((item) => item.id === id);
+      if (index !== -1) {
+        employees.splice(index, 1);
+      }
+      const row = buttonEl.closest("tr");
+      if (row) row.remove();
+    }
+
+    document.getElementById("addEmployeeBtn").addEventListener("click", () => {
+      const name = prompt("Enter full name:");
+      if (!name || !name.trim()) return;
+      const email = prompt("Enter email:") || "";
+      const position = prompt("Enter job title / position:") || "";
+      const address = prompt("Enter address:") || "";
+      const gender = prompt("Enter gender:") || "";
+      const nextId = employees.length ? Math.max(...employees.map((e) => e.id)) + 1 : 1;
+
+      employees.push({
+        id: nextId,
+        name: name.trim(),
+        email: email.trim(),
+        gender: gender.trim(),
+        address: address.trim(),
+        position: position.trim()
+      });
+      renderTable(employees);
+    });
+
+    renderTable(employees);
+  </script>
+</body>
+</html>
